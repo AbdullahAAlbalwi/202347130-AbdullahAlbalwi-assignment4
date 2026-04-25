@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 4 Presentation — Abdullah Albalwi</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --blue:   #2563eb;
+            --dark:   #0f172a;
+            --mid:    #1e293b;
+            --light:  #f0f4f8;
+            --white:  #ffffff;
+            --accent: #3b82f6;
+            --gray:   #94a3b8;
+            --green:  #16a34a;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light);
+            color: var(--dark);
+        }
+
+        /* ── Slide container ── */
+        .slide {
+            width: 960px;
+            min-height: 540px;
+            margin: 2rem auto;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            page-break-after: always;
+        }
+
+        /* ── Slide variants ── */
+        .slide-title {
+            background: linear-gradient(135deg, var(--dark) 0%, #1e3a5f 100%);
+            color: var(--white);
+            text-align: center;
+            align-items: center;
+        }
+
+        .slide-section {
+            background: var(--white);
+            border-left: 6px solid var(--blue);
+        }
+
+        .slide-dark {
+            background: var(--mid);
+            color: var(--white);
+        }
+
+        .slide-accent {
+            background: linear-gradient(135deg, #1e3a5f, #2563eb);
+            color: var(--white);
+        }
+
+        /* ── Typography ── */
+        .slide-number {
+            position: absolute;
+            top: 1rem; right: 1.5rem;
+            font-size: 0.8rem;
+            opacity: 0.4;
+        }
+
+        h1 { font-size: 2.4rem; font-weight: 800; line-height: 1.15; margin-bottom: 0.5rem; }
+        h2 { font-size: 1.6rem; font-weight: 700; margin-bottom: 1.25rem; color: var(--blue); }
+        h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+        p  { line-height: 1.65; color: var(--gray); }
+
+        .slide-dark p, .slide-accent p, .slide-title p { color: rgba(255,255,255,0.75); }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            margin-top: 0.75rem;
+        }
+
+        .label {
+            display: inline-block;
+            padding: 0.2rem 0.65rem;
+            background: rgba(59,130,246,0.15);
+            color: var(--accent);
+            border-radius: 99px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .slide-dark .label, .slide-accent .label {
+            background: rgba(255,255,255,0.15);
+            color: #fff;
+        }
+
+        /* ── Lists ── */
+        ul { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+        ul li {
+            padding-left: 1.25rem;
+            position: relative;
+            line-height: 1.6;
+            color: #475569;
+        }
+        ul li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--blue);
+            font-weight: 700;
+        }
+        .slide-dark ul li, .slide-accent ul li { color: rgba(255,255,255,0.8); }
+        .slide-dark ul li::before, .slide-accent ul li::before { color: #93c5fd; }
+
+        /* ── Grid layouts ── */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .three-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1.25rem;
+        }
+
+        /* ── Feature cards ── */
+        .feature-card {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 1.25rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .feature-card h3 { color: var(--dark); font-size: 1rem; }
+        .feature-card p  { font-size: 0.88rem; color: var(--gray); margin-top: 0.3rem; }
+        .feature-icon    { font-size: 1.6rem; margin-bottom: 0.5rem; }
+
+        /* ── Table ── */
+        table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+        th { background: var(--blue); color: #fff; padding: 0.7rem 1rem; text-align: left; font-size: 0.9rem; }
+        td { padding: 0.6rem 1rem; border-bottom: 1px solid #e2e8f0; font-size: 0.88rem; color: #475569; }
+        tr:last-child td { border-bottom: none; }
+
+        /* ── Big stat ── */
+        .stat-row { display: flex; gap: 2rem; flex-wrap: wrap; margin-top: 1rem; }
+        .stat { text-align: center; flex: 1; }
+        .stat-value { font-size: 2.5rem; font-weight: 800; color: var(--accent); }
+        .stat-label { font-size: 0.82rem; color: rgba(255,255,255,0.65); }
+
+        /* ── Highlight box ── */
+        .highlight {
+            background: rgba(37,99,235,0.08);
+            border-left: 4px solid var(--blue);
+            border-radius: 0 8px 8px 0;
+            padding: 1rem 1.25rem;
+            margin-top: 1rem;
+            color: var(--dark);
+            font-style: italic;
+        }
+
+        /* ── Print ── */
+        @media print {
+            body { background: #fff; }
+            .slide {
+                margin: 0;
+                border-radius: 0;
+                box-shadow: none;
+                width: 100%;
+                min-height: 0;
+                padding: 2.5cm 2cm;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═════════════════════════════════════
+         SLIDE 1 — TITLE
+    ═════════════════════════════════════ -->
+    <div class="slide slide-title" style="position:relative;">
+        <span class="slide-number">1 / 8</span>
+        <div style="font-size:3.5rem;margin-bottom:1rem;">🌐</div>
+        <div class="label">SWE363 — Assignment 4</div>
+        <h1>Personal Portfolio<br>Web Application</h1>
+        <p class="subtitle">
+            Abdullah Albalwi &nbsp;·&nbsp; 202347130<br>
+            King Fahd University of Petroleum &amp; Minerals<br>
+            April 2026
+        </p>
+    </div>
+
+    <!-- ═════════════════════════════════════
+         SLIDE 2 — PROJECT OVERVIEW
+    ═════════════════════════════════════ -->
+    <div class="slide slide-section" style="position:relative;">
+        <span class="slide-number">2 / 8</span>
+        <div class="label">Introduction</div>
+        <h2>Project Overview</h2>
+        <div class="two-col">
+            <div>
+                <h3>What is it?</h3>
+                <p style="margin-bottom:1rem;">
+                    A polished single-page portfolio website built entirely with
+                    <strong>vanilla HTML, CSS, and JavaScript</strong> — no frameworks, no build tools.
+                    It showcases my skills, projects, and professional timeline.
+                </p>
+                <h3>Why did I build it?</h3>
+                <p>
+                    Assignment 4 is the final step of a four-assignment journey.
+                    Each assignment layered new skills — structure → style → interactivity → polish.
+                    This final version is the version I'll keep and maintain beyond this course.
+                </p>
+            </div>
+            <div>
+                <h3>Assignment evolution</h3>
+                <ul style="margin-top:0.5rem;">
+                    <li><strong>A1</strong> — Semantic HTML structure</li>
+                    <li><strong>A2</strong> — CSS, dark/light theme</li>
+                    <li><strong>A3</strong> — JavaScript, APIs, filters</li>
+                    <li><strong>A4</strong> — Typing animation, skill bars, timeline, keyboard shortcuts, print resume, hamburger menu</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═════════════════════════════════════
+         SLIDE 3 — LIVE DEMO / FEATURES
+    ═════════════════════════════════════ -->
+    <div class="slide slide-section" style="position:relative;">
+        <span class="slide-number">3 / 8</span>
+        <div class="label">Technical Demonstration</div>
+        <h2>Key Features</h2>
+        <div class="three-col">
+            <div class="feature-card">
+                <div class="feature-icon">✍️</div>
+                <h3>Typing Animation</h3>
+                <p>Hero section cycles through personal taglines. Respects <code>prefers-reduced-motion</code>.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Animated Skill Bars</h3>
+                <p>Progress bars animate on scroll via IntersectionObserver. Graceful fallback for older browsers.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🗓️</div>
+                <h3>Experience Timeline</h3>
+                <p>Four milestone entries with dates, organisations, descriptions, and skill tags.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⌨️</div>
+                <h3>Keyboard Shortcuts</h3>
+                <p>Press <kbd style="background:#eee;border:1px solid #ccc;padding:1px 5px;border-radius:3px;">?</kbd> to see all shortcuts. Navigate the entire site without a mouse.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🖨️</div>
+                <h3>Print Resume</h3>
+                <p>"Resume" button generates a clean, print-formatted view using <code>@media print</code>.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Mobile Hamburger</h3>
+                <p>Animated hamburger menu at ≤680 px with ARIA attributes and outside-click dismiss.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═════════════════════════════════════
+         SLIDE 4 — ARCHITECTURE
+    ═════════════════════════════════════ -->
+    <div class="slide slide-section" style="position:relative;">
+        <span class="slide-number">4 / 8</span>
+        <div class="label">Technical Deep Dive</div>
+        <h2>Architecture &amp; Tech Stack</h2>
+        <table>
+            <thead>
+                <tr><th>Layer</th><th>Technology</th><th>Notable Use</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Markup</td>
+                    <td>HTML5</td>
+                    <td>Semantic elements, ARIA landmarks, <code>role="dialog"</code>, <code>role="progressbar"</code></td>
+                </tr>
+                <tr>
+                    <td>Styling</td>
+                    <td>CSS3</td>
+                    <td>Custom Properties for theming, Flexbox/Grid, <code>@media print</code>, <code>@keyframes</code></td>
+                </tr>
+                <tr>
+                    <td>Logic</td>
+                    <td>Vanilla JS (ES6+)</td>
+                    <td>SPA navigation, IntersectionObserver, keyboard events, localStorage, sessionStorage</td>
+                </tr>
+                <tr>
+                    <td>API #1</td>
+                    <td>DummyJSON Quotes</td>
+                    <td>Random quote on demand; error + retry UI</td>
+                </tr>
+                <tr>
+                    <td>API #2</td>
+                    <td>GitHub REST API</td>
+                    <td>Public repos with description + language; 403 rate-limit handling</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="highlight">
+            Zero external dependencies — no npm, no bundler, no CDN scripts. The whole site is three files: <code>index.html</code>, <code>css/styles.css</code>, <code>js/script.js</code>.
+        </div>
+    </div>
+
+    <!-- ═════════════════════════════════════
+         SLIDE 5 — AI INTEGRATION
+    ═════════════════════════════════════ -->
+    <div class="slide slide-dark" style="position:relative;">
+        <span class="slide-number">5 / 8</span>
+        <div class="label">AI Integration</div>
+        <h2 style="color:#93c5fd;">How AI Was Used</h2>
+        <div class="two-col">
+            <div>
+                <h3 style="color:#fff;">Tools used</h3>
+                <ul style="margin-top:0.5rem;">
+                    <li><strong>Claude</strong> — Architecture decisions, accessibility review, documentation</li>
+                    <li><strong>GitHub Copilot</strong> — Boilerplate completions (ARIA attributes, event listeners)</li>
+                    <li><strong>Cursor</strong> — Multi-file coordination across HTML / CSS / JS</li>
+                </ul>
+            </div>
+            <div>
+                <h3 style="color:#fff;">My process</h3>
+                <ul style="margin-top:0.5rem;">
+                    <li>Sketched the feature I wanted</li>
+                    <li>Asked AI which Web API / CSS technique to use</li>
+                    <li>Implemented the code myself</li>
+                    <li>Pasted result back for a review</li>
+                    <li>Verified manually in the browser</li>
+                </ul>
+            </div>
+        </div>
+        <div style="margin-top:1.5rem;background:rgba(255,255,255,0.07);border-radius:10px;padding:1rem 1.25rem;">
+            <p style="color:rgba(255,255,255,0.9);font-style:italic;">
+                "AI suggests, I verify" — most valuable use was pasting my own code and asking
+                <em>"what did I miss?"</em> rather than asking AI to write code from scratch.
+            </p>
+        </div>
+    </div>
+
+    <!-- ═════════════════════════════════════
+         SLIDE 6 — CHALLENGES
+    ═════════════════════════════════════ -->
+    <div class="slide slide-section" style="position:relative;">
+        <span class="slide-number">6 / 8</span>
+        <div class="label">Technical Deep Dive</div>
+        <h2>Challenges &amp; Solutions</h2>
+        <div class="two-col">
+            <div>
+                <h3>✅ Resolved</h3>
+                <ul style="margin-top:0.5rem;">
+                    <li><strong>Skill bar animation replay</strong> — used IntersectionObserver + unobserve so bars animate once when visible</li>
+                    <li><strong>GitHub rate limit 403</strong> — specific user-facing message + Refresh button instead of generic error</li>
+                    <li><strong>Print CSS section visibility</strong> — <code>display: block !important</code> overrides the JS-driven tab system</li>
+                    <li><strong>Reduced-motion</strong> — JS typing check + CSS <code>@media</code> rule disabling all animations</li>
+                </ul>
+            </div>
+            <div>
+                <h3>🔜 Future Improvements</h3>
+                <ul style="margin-top:0.5rem;">
+                    <li>Real contact form backend (e.g., Formspree or EmailJS)</li>
+                    <li>GitHub OAuth token to raise API rate limit</li>
+                    <li>Project detail modal / expanded view</li>
+                    <li>Blog / writing section</li>
+                    <li>PWA manifest + service worker for offline support</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═════════════════════════════════════
+         SLIDE 7 — LESSONS LEARNED
+    ═════════════════════════════════════ -->
+    <div class="slide slide-accent" style="position:relative;">
+        <span class="slide-number">7 / 8</span>
+        <div class="label">Lessons Learned</div>
+        <h2 style="color:#fff;">What I Took Away</h2>
+        <div class="stat-row">
+            <div class="stat">
+                <div class="stat-value">4</div>
+                <div class="stat-label">assignments of<br>iteration</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">3</div>
+                <div class="stat-label">AI tools<br>used</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">6</div>
+                <div class="stat-label">portfolio<br>sections</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">∞</div>
+                <div class="stat-label">things still<br>to learn</div>
+            </div>
+        </div>
+        <ul style="margin-top:1.5rem;">
+            <li>IntersectionObserver is the right tool for scroll-triggered effects</li>
+            <li>Accessibility is not a checklist — it requires testing with a keyboard and screen reader</li>
+            <li><code>@media print</code> can turn a web app into a clean document with minimal extra code</li>
+            <li>Vanilla JS is underrated — complex features don't always need a framework</li>
+        </ul>
+    </div>
+
+    <!-- ═════════════════════════════════════
+         SLIDE 8 — CONCLUSION
+    ═════════════════════════════════════ -->
+    <div class="slide slide-title" style="position:relative;">
+        <span class="slide-number">8 / 8</span>
+        <div style="font-size:3rem;margin-bottom:1rem;">🎓</div>
+        <div class="label">Conclusion</div>
+        <h1>Thank You</h1>
+        <p class="subtitle" style="margin-top:1rem;">
+            Abdullah Albalwi &nbsp;·&nbsp; 202347130<br><br>
+            <strong style="color:#93c5fd;">Live site:</strong>
+            github.com/AbdullahAAlbalwi<br>
+            <strong style="color:#93c5fd;">Course:</strong>
+            SWE363 — Web Engineering, KFUPM
+        </p>
+    </div>
+
+</body>
+</html>

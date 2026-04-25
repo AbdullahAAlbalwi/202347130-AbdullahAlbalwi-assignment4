@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Abdullah Albalwi — KFUPM Computer Science student, mobile & web developer. Portfolio showcasing projects, skills, experience, and contact.">
+    <title>Abdullah Albalwi | Portfolio</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Accessibility: skip to main content -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <nav class="navbar" aria-label="Main navigation">
+        <div class="nav-brand">Abdullah Albalwi</div>
+
+        <button class="hamburger" id="hamburger"
+                aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+            <span class="hamburger-line" aria-hidden="true"></span>
+            <span class="hamburger-line" aria-hidden="true"></span>
+            <span class="hamburger-line" aria-hidden="true"></span>
+        </button>
+
+        <div class="nav-links" id="nav-links" role="list">
+            <button type="button" class="nav-btn active" data-section="about" role="listitem">About</button>
+            <button type="button" class="nav-btn" data-section="timeline" role="listitem">Timeline</button>
+            <button type="button" class="nav-btn" data-section="projects" role="listitem">Projects</button>
+            <button type="button" class="nav-btn" data-section="quote" role="listitem">Inspiration</button>
+            <button type="button" class="nav-btn" data-section="github" role="listitem">GitHub</button>
+            <button type="button" class="nav-btn" data-section="contact" role="listitem">Contact</button>
+        </div>
+
+        <div class="nav-actions">
+            <button type="button" class="print-btn" id="print-btn" aria-label="Print or save as PDF resume">
+                &#128438; Resume
+            </button>
+            <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+                <span class="theme-icon" aria-hidden="true">&#9790;</span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="container" id="main-content">
+
+        <!-- ═══════════════ ABOUT ═══════════════ -->
+        <section id="about" class="section active fade-in" aria-labelledby="about-heading">
+
+            <div class="hero">
+                <div class="hero-text">
+                    <p class="hero-greeting" id="greeting" aria-live="polite"></p>
+                    <h1 id="about-heading">Abdullah Albalwi</h1>
+                    <p class="hero-tagline">
+                        <span id="typing-text" aria-live="polite"></span><span class="typing-cursor" aria-hidden="true">|</span>
+                    </p>
+                    <p class="about-bio">Computer Science student at KFUPM with a passion for building real-life apps and websites. Currently focusing on mobile and web development, beginning an entrepreneurial journey.</p>
+                    <p class="visit-timer" id="visit-timer" role="status" aria-live="polite"></p>
+                    <div class="hero-cta">
+                        <button type="button" class="btn btn-primary" data-goto="projects">View Projects</button>
+                        <button type="button" class="btn btn-secondary" data-goto="contact">Get in Touch</button>
+                    </div>
+                </div>
+                <div class="hero-avatar">
+                    <img class="avatar-img" src="assets/images/avatar.svg"
+                         alt="Illustrated portrait of Abdullah Albalwi"
+                         width="160" height="160" loading="eager">
+                </div>
+            </div>
+
+            <!-- Skills -->
+            <div class="skills-section" id="skills-section">
+                <h2 class="sub-heading">Skills</h2>
+                <div class="skills-grid">
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">HTML &amp; CSS</span>
+                            <span class="skill-percent">90%</span>
+                        </div>
+                        <div class="skill-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="HTML & CSS: 90%">
+                            <div class="skill-fill" data-fill="90"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">JavaScript</span>
+                            <span class="skill-percent">80%</span>
+                        </div>
+                        <div class="skill-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="JavaScript: 80%">
+                            <div class="skill-fill" data-fill="80"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Flutter &amp; Dart</span>
+                            <span class="skill-percent">85%</span>
+                        </div>
+                        <div class="skill-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" aria-label="Flutter & Dart: 85%">
+                            <div class="skill-fill" data-fill="85"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Firebase</span>
+                            <span class="skill-percent">75%</span>
+                        </div>
+                        <div class="skill-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="Firebase: 75%">
+                            <div class="skill-fill" data-fill="75"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Git &amp; GitHub</span>
+                            <span class="skill-percent">80%</span>
+                        </div>
+                        <div class="skill-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="Git & GitHub: 80%">
+                            <div class="skill-fill" data-fill="80"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Python</span>
+                            <span class="skill-percent">70%</span>
+                        </div>
+                        <div class="skill-bar" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" aria-label="Python: 70%">
+                            <div class="skill-fill" data-fill="70"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════ TIMELINE ═══════════════ -->
+        <section id="timeline" class="section fade-in" aria-labelledby="timeline-heading">
+            <h1 id="timeline-heading">My Journey</h1>
+            <p class="section-hint">Education and experience milestones.</p>
+
+            <ol class="timeline" aria-label="Experience and education timeline">
+
+                <li class="timeline-item">
+                    <div class="timeline-dot" aria-hidden="true"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2022 – Present</span>
+                        <h3>B.S. in Computer Science</h3>
+                        <p class="timeline-org">King Fahd University of Petroleum &amp; Minerals (KFUPM)</p>
+                        <p>Studying core CS fundamentals including algorithms, data structures, software engineering, and web development. Maintaining strong academic performance while working on personal projects.</p>
+                        <div class="timeline-tags">
+                            <span class="project-tag">Algorithms</span>
+                            <span class="project-tag">Web Dev</span>
+                            <span class="project-tag">Mobile Dev</span>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="timeline-item">
+                    <div class="timeline-dot" aria-hidden="true"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2024 – Present</span>
+                        <h3>Mobile App Developer — Mqadi</h3>
+                        <p class="timeline-org">Personal Entrepreneurial Project</p>
+                        <p>Designed and developed Mqadi, a Flutter app that compares grocery prices across multiple stores. Integrated Firebase for real-time data, user authentication, and cloud storage.</p>
+                        <div class="timeline-tags">
+                            <span class="project-tag">Flutter</span>
+                            <span class="project-tag">Firebase</span>
+                            <span class="project-tag">Dart</span>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="timeline-item">
+                    <div class="timeline-dot" aria-hidden="true"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2023</span>
+                        <h3>Web Developer — Academic Projects</h3>
+                        <p class="timeline-org">KFUPM — SWE363 Web Engineering</p>
+                        <p>Built a series of progressively enhanced portfolio websites: from semantic HTML structure to CSS styling, then JavaScript interactivity, and finally API integration — each assignment building on the previous.</p>
+                        <div class="timeline-tags">
+                            <span class="project-tag">HTML</span>
+                            <span class="project-tag">CSS</span>
+                            <span class="project-tag">JavaScript</span>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="timeline-item">
+                    <div class="timeline-dot" aria-hidden="true"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2022</span>
+                        <h3>High School Graduate</h3>
+                        <p class="timeline-org">Al-Hassa, Saudi Arabia</p>
+                        <p>Graduated with a strong focus on mathematics and sciences, providing a solid foundation for Computer Science studies at KFUPM.</p>
+                    </div>
+                </li>
+
+            </ol>
+        </section>
+
+        <!-- ═══════════════ PROJECTS ═══════════════ -->
+        <section id="projects" class="section fade-in" aria-labelledby="projects-heading">
+            <h1 id="projects-heading">My Projects</h1>
+            <p class="section-hint">Filter by category and level, search by keyword, then sort the list.</p>
+
+            <div class="filter-bar" role="group" aria-label="Filter by category">
+                <button type="button" class="filter-btn active" data-filter="all">All</button>
+                <button type="button" class="filter-btn" data-filter="mobile">&#128241; Mobile</button>
+                <button type="button" class="filter-btn" data-filter="web">&#127760; Web</button>
+            </div>
+
+            <div class="filter-bar difficulty-bar" role="group" aria-label="Filter by difficulty">
+                <span class="filter-label">Level:</span>
+                <button type="button" class="filter-btn difficulty-btn active" data-difficulty="all">All levels</button>
+                <button type="button" class="filter-btn difficulty-btn" data-difficulty="beginner">Beginner</button>
+                <button type="button" class="filter-btn difficulty-btn" data-difficulty="advanced">Advanced</button>
+            </div>
+
+            <div class="controls-row">
+                <div class="search-box">
+                    <label for="project-search" class="visually-hidden">Search projects</label>
+                    <input type="search" id="project-search" placeholder="&#128269; Search projects..." aria-label="Search projects">
+                </div>
+                <div class="sort-box">
+                    <label for="project-sort">Sort by</label>
+                    <select id="project-sort" aria-label="Sort projects">
+                        <option value="year-desc">Year (newest first)</option>
+                        <option value="year-asc">Year (oldest first)</option>
+                        <option value="title-asc">Title (A–Z)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="projects-grid" id="projects-grid" role="list"></div>
+            <p class="empty-state" id="no-projects" hidden>No projects match your filters.</p>
+        </section>
+
+        <!-- ═══════════════ QUOTE ═══════════════ -->
+        <section id="quote" class="section fade-in" aria-labelledby="quote-heading">
+            <h1 id="quote-heading">Daily Inspiration</h1>
+            <div class="quote-card" id="quote-card">
+                <div class="loader" id="quote-loader">
+                    <div class="spinner" aria-hidden="true"></div>
+                    <p>Loading quote...</p>
+                </div>
+                <blockquote id="quote-text" hidden></blockquote>
+                <p class="quote-author" id="quote-author" hidden></p>
+                <p class="error-message" id="quote-error" role="alert" hidden></p>
+                <button type="button" class="btn" id="new-quote-btn" hidden>Get New Quote</button>
+            </div>
+        </section>
+
+        <!-- ═══════════════ GITHUB ═══════════════ -->
+        <section id="github" class="section fade-in" aria-labelledby="github-heading">
+            <h1 id="github-heading">Public Repositories</h1>
+            <p class="section-hint">Live data from the GitHub API.</p>
+            <div class="github-card">
+                <div class="loader" id="github-loader">
+                    <div class="spinner" aria-hidden="true"></div>
+                    <p>Loading repositories...</p>
+                </div>
+                <p class="error-message" id="github-error" role="alert" hidden></p>
+                <ul class="github-list" id="github-list" hidden aria-label="GitHub repositories"></ul>
+                <p class="empty-state github-empty" id="github-empty" hidden>No public repositories found.</p>
+                <button type="button" class="btn" id="github-retry-btn" hidden>Try Again</button>
+            </div>
+        </section>
+
+        <!-- ═══════════════ CONTACT ═══════════════ -->
+        <section id="contact" class="section fade-in" aria-labelledby="contact-heading">
+            <h1 id="contact-heading">Contact Me</h1>
+            <p class="section-hint">Got a project idea or just want to say hello? I'd love to hear from you.</p>
+            <div class="form-card">
+                <form id="contact-form" novalidate aria-label="Contact form">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" placeholder="Your name"
+                               required autocomplete="name"
+                               aria-required="true" aria-describedby="name-error">
+                        <span class="error-text" id="name-error" role="alert"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com"
+                               required autocomplete="email"
+                               aria-required="true" aria-describedby="email-error">
+                        <span class="error-text" id="email-error" role="alert"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5"
+                                  placeholder="Write your message here..."
+                                  required
+                                  aria-required="true" aria-describedby="message-error"></textarea>
+                        <span class="error-text" id="message-error" role="alert"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary submit-btn">Send Message</button>
+                </form>
+                <div class="success-message" id="form-success" hidden role="status">
+                    <p>&#10003; Thank you! Your message has been received. I'll get back to you soon.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p class="footer-info">
+            <span>&copy; 2026 Abdullah Albalwi</span>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <span>SWE363 — Assignment 4</span>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="https://github.com/AbdullahAAlbalwi"
+               rel="noopener noreferrer" target="_blank"
+               aria-label="Visit Abdullah Albalwi's GitHub profile">GitHub &#8599;</a>
+        </p>
+        <button type="button" class="shortcuts-trigger" id="shortcuts-trigger"
+                aria-label="Open keyboard shortcuts help">
+            &#9000; Shortcuts
+        </button>
+    </footer>
+
+    <!-- Back to top -->
+    <button type="button" class="back-to-top" id="back-to-top" aria-label="Scroll back to top" hidden>
+        &#8679;
+    </button>
+
+    <!-- Keyboard shortcuts modal -->
+    <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true"
+         aria-labelledby="shortcuts-title" hidden>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="shortcuts-title">Keyboard Shortcuts</h2>
+                <button type="button" class="modal-close" id="modal-close" aria-label="Close shortcuts dialog">
+                    &#10005;
+                </button>
+            </div>
+            <ul class="shortcuts-list">
+                <li><kbd>?</kbd> — Show this help</li>
+                <li><kbd>1</kbd> — Go to About</li>
+                <li><kbd>2</kbd> — Go to Timeline</li>
+                <li><kbd>3</kbd> — Go to Projects</li>
+                <li><kbd>4</kbd> — Go to Inspiration</li>
+                <li><kbd>5</kbd> — Go to GitHub</li>
+                <li><kbd>6</kbd> — Go to Contact</li>
+                <li><kbd>D</kbd> — Toggle dark / light mode</li>
+                <li><kbd>T</kbd> — Scroll back to top</li>
+                <li><kbd>Esc</kbd> — Close this dialog</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
