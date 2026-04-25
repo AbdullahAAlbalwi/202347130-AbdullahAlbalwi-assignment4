@@ -32,7 +32,7 @@ const projects = [
         description: "Landing page for the Mqadi app including terms & conditions and privacy policy pages.",
         category: "web",
         difficulty: "beginner",
-        year: 2024,
+        year: 2026,
         tags: ["HTML", "CSS", "JavaScript"],
         link: "#"
     },
@@ -50,7 +50,7 @@ const projects = [
         description: "A simple mobile app to track daily expenses and set monthly budgets with visual charts and export capability.",
         category: "mobile",
         difficulty: "beginner",
-        year: 2023,
+        year: 2024,
         tags: ["Flutter", "SQLite"],
         link: "#"
     }
@@ -293,18 +293,23 @@ document.getElementById("print-btn").addEventListener("click", () => {
 // ─── Keyboard shortcuts ──────────────────────────────────────────────────────
 const modalOverlay = document.getElementById("modal-overlay");
 const modalClose   = document.getElementById("modal-close");
+const shortcutsTrigger = document.getElementById("shortcuts-trigger");
 
 function openModal() {
     modalOverlay.hidden = false;
+    modalOverlay.classList.add("is-open");
+    modalOverlay.style.display = "flex";
     modalClose.focus();
 }
 
 function closeModal() {
     modalOverlay.hidden = true;
-    document.getElementById("shortcuts-trigger").focus();
+    modalOverlay.classList.remove("is-open");
+    modalOverlay.style.display = "none";
+    if (shortcutsTrigger) shortcutsTrigger.focus();
 }
 
-document.getElementById("shortcuts-trigger").addEventListener("click", openModal);
+shortcutsTrigger.addEventListener("click", openModal);
 modalClose.addEventListener("click", closeModal);
 modalOverlay.addEventListener("click", (e) => {
     if (e.target === modalOverlay) closeModal();
@@ -325,6 +330,7 @@ document.addEventListener("keydown", (e) => {
     }
 
     if (e.key === "Escape" && !modalOverlay.hidden) {
+        e.preventDefault();
         closeModal();
         return;
     }

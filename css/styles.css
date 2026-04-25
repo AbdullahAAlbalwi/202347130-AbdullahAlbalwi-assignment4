@@ -923,6 +923,7 @@ textarea:focus-visible {
     padding: 1rem;
     animation: fadeOverlay 0.2s ease;
 }
+.modal-overlay[hidden] { display: none; }
 @keyframes fadeOverlay { from { opacity: 0; } to { opacity: 1; } }
 
 .modal-content {
